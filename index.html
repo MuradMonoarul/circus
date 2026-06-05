@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murad's Work Showcase</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-glow: #38bdf8;
+            --accent-purple: #a855f7;
+            --neon-strip: rgba(56, 189, 248, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient neon strip background animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100vh;
+            background: linear-gradient(to bottom, transparent, var(--accent-glow), var(--accent-purple), transparent);
+            box-shadow: 0 0 20px var(--accent-glow), 0 0 40px var(--accent-purple);
+            opacity: 0.3;
+            z-index: -1;
+            animation: lightMove 8s infinite linear;
+        }
+
+        @keyframes lightMove {
+            0% { transform: translateX(-50%) translateY(-100%); }
+            100% { transform: translateX(-50%) translateY(100%); }
+        }
+
+        .ambient-glow-1 {
+            position: fixed;
+            top: 20%;
+            left: 10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .ambient-glow-2 {
+            position: fixed;
+            bottom: 20%;
+            right: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.08) 0%, transparent 70%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Layout Container with Sidebar for Vertical Marquee */
+        .main-layout {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .content-area {
+            flex: 1;
+            max-width: calc(100vw - 80px);
+            padding-right: 0;
+        }
+
+        @media (max-width: 768px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            .content-area {
+                max-width: 100vw;
+            }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header / Hero Section */
+        header {
+            padding: 80px 0 60px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .header-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .header-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 32px;
+            }
+            .profile-img-wrapper {
+                margin: 0 auto;
+            }
+        }
+
+        .profile-img-wrapper {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            border-radius: 24px;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--accent-glow), var(--accent-purple));
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.2);
+            transition: transform 0.5s ease;
+        }
+
+        .profile-img-wrapper:hover {
+            transform: scale(1.03) rotate(2deg);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            background-color: #1f2937;
+        }
+
+        .profile-info h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+            background: linear-gradient(to right, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .taglines {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .taglines {
+                justify-content: center;
+            }
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tag i {
+            color: var(--accent-glow);
+        }
+
+        .tag.purple i {
+            color: var(--accent-purple);
+        }
+
+        .bio {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            max-width: 750px;
+        }
+
+        /* Social Links Common & Header Specific Placement */
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .header-socials {
+            margin-top: 0;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 768px) {
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        .social-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: var(--accent-glow);
+            color: var(--accent-glow);
+            transform: translateY(-3px);
+        }
+
+        .header-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .header-btns {
+                justify-content: center;
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-glow), #0284c7);
+            color: #000;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(56, 189, 248, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* VERTICAL INFINITE MARQUEE SIDEBAR */
+        .vertical-marquee-sidebar {
+            width: 80px;
+            background: linear-gradient(to bottom, transparent, rgba(56, 189, 248, 0.03), transparent);
+            border-left: 1px solid rgba(56, 189, 248, 0.1);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+        }
+
+        .v-marquee-content {
+            display: flex;
+            flex-direction: column;
+            white-space: nowrap;
+            animation: verticalMarquee 30s linear infinite;
+        }
+
+        .v-marquee-item {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 40px 0;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: rotate(180deg);
+        }
+
+        .v-marquee-item span {
+            color: #ef4444;
+            -webkit-text-stroke: none;
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+        }
+
+        @keyframes verticalMarquee {
+            0% { transform: translateY(0%); }
+            100% { transform: translateY(-50%); }
+        }
+
+        @media (max-width: 768px) {
+            .vertical-marquee-sidebar {
+                width: 100vw;
+                height: 60px;
+                border-left: none;
+                border-top: 1px solid rgba(56, 189, 248, 0.1);
+                border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+                position: relative;
+                top: auto;
+                flex-direction: row;
+            }
+            .v-marquee-content {
+                flex-direction: row;
+                animation: marquee 25s linear infinite;
+            }
+            .v-marquee-item {
+                writing-mode: horizontal-tb;
+                padding: 0 30px;
+                transform: none;
+                height: 100%;
+            }
+            @keyframes marquee {
+                0% { transform: translateX(0%); }
+                100% { transform: translateX(-50%); }
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Works Showcase Grid */
+        .showcase-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 48px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-glow);
+            box-shadow: 0 0 10px var(--accent-glow);
+            border-radius: 10px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 32px;
+        }
+
+        /* Showcase Card & Preview */
+        .work-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+        }
+
+        .work-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 15px 40px rgba(56, 189, 248, 0.15);
+        }
+
+        .work-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: radial-gradient(800px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(56, 189, 248, 0.15), transparent 40%);
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .work-card:hover::before {
+            opacity: 1;
+        }
+
+        .preview-window {
+            width: 100%;
+            height: 220px;
+            position: relative;
+            background: #111827;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+        }
+
+        .browser-header {
+            height: 28px;
+            background: #1f2937;
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 6px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .browser-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ef4444;
+        }
+        .browser-dot:nth-child(2) { background: #f59e0b; }
+        .browser-dot:nth-child(3) { background: #10b981; }
+
+        .preview-content {
+            width: 100%;
+            height: calc(100% - 28px);
+            margin-top: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-placeholder {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: top center;
+            transition: background-position 4.5s ease-in-out;
+        }
+
+        .work-card:hover .preview-placeholder {
+            background-position: bottom center;
+        }
+
+        .card-body {
+            padding: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-body h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .card-body p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 20px;
+            height: 45px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card-tags span {
+            font-size: 0.8rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 4px 10px;
+            border-radius: 6px;
+            color: var(--text-secondary);
+        }
+
+        .visit-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .work-card:hover .visit-btn {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(168, 85, 247, 0.15));
+            border-color: var(--accent-glow);
+            color: var(--accent-glow);
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.1);
+        }
+
+        /* Footer Section */
+        footer {
+            background: rgba(4, 6, 10, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 60px 0 40px 0;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .footer-info h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .footer-info p {
+            color: var(--text-secondary);
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .footer-info p {
+                margin: 0 auto;
+            }
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-item {
+                justify-content: center;
+            }
+        }
+
+        .contact-item:hover {
+            color: var(--accent-glow);
+        }
+
+        .contact-item i {
+            width: 20px;
+            color: var(--accent-glow);
+            font-size: 1.1rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <div class="main-layout">
+        <!-- Main Content Area -->
+        <div class="content-area">
+            
+            <!-- Header Section -->
+            <header>
+                <div class="container header-grid">
+                    <div class="profile-img-wrapper">
+                        <img src="https://i.ibb.co.com/Fk4JD9yd/Profile.jpg" alt="Monoarul Murad" class="profile-img">
+                    </div>
+                    <div class="profile-info">
+                        <h1>Monoarul Murad</h1>
+                        <div class="taglines">
+                            <div class="tag"><i class="fa-solid fa-graduation-cap"></i> Social Researcher</div>
+                            <div class="tag purple"><i class="fa-solid fa-code"></i> Front-end Web Developer</div>
+                        </div>
+                        <p class="bio">
+                            Welcome to my Digital Playgraound! </br>
+By day, I am a Sociology student exploring the dynamics of human society. By night, I channel my creativity into web development. What started as a hobby has become my favorite way to spend my free time. Whenever a fresh, exciting idea sparks in my brain, I immediately sit down to bring it to life through code. This space is a collection of those digital passion projects. Thanks for stopping by!
+                        </p>
+                        
+                        <!-- Social Media Icons in Header -->
+                        <div class="social-links header-socials">
+                            <a href="https://www.facebook.com/muradmonoarul/" target="_blank" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/murad.mp4/" target="_blank" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="https://www.linkedin.com/in/monoarulmurad/" target="_blank" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="https://www.youtube.com/@MuradMonoarul" target="_blank" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+
+                        <div class="header-btns">
+                            <a href="#showcase" class="btn btn-primary">Explore My Works <i class="fa-solid fa-arrow-down"></i></a>
+                            <a href="https://drive.google.com/file/d/1SiApmCeFYtpn5llMo-gV0PGgZil4OZkq/view?usp=sharing" target="_blank" class="btn btn-secondary">Download CV <i class="fa-solid fa-file-pdf"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Works Showcase Section -->
+            <section class="showcase-section" id="showcase">
+                <div class="container">
+                    <h2 class="section-title">Selected Creations</h2>
+                    <div class="grid-layout">
+
+                        <!-- WORK ITEM 1 -->
+                        <div class="work-card">
+                            <div class="preview-window">
+                                <div class="browser-header">
+                                    <div class="browser-dot"></div>
+                                    <div class="browser-dot"></div>
+                                    <div class="browser-dot"></div>
+                                </div>
+                                <div class="preview-content">
+                                    <div class="preview-placeholder" style="background-image: url('https://iili.io/CKUtXcu.pngq=80&w=500&auto=format&fit=crop');"></div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h3>Murad 's Protfolio</h3>
+                                <p>WWW.MURAD.AMI.BD is My main personal identitical Website where you can know about me.</p>
+                                <div class="card-tags">
+                                    <span>HTML5</span> <span>CSS3</span> <span>JavaScript</span>
+                                </div>
+                                <a href="https://www.murad.ami.bd" target="_blank" class="visit-btn">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- WORK ITEM 2 -->
+                        <div class="work-card">
+                            <div class="preview-window">
+                                <div class="browser-header">
+                                    <div class="browser-dot"></div>
+                                    <div class="browser-dot"></div>
+                                    <div class="browser-dot"></div>
+                                </div>
+                                <div class="preview-content">
+                                    <div class="preview-placeholder" style="background-image: url('https://iili.io/CKgA2mG.jpgq=80&w=500&auto=format&fit=crop');"></div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h3>Murad 's Journal</h3>
+                                <p>A digital interface designed for writing, deep analytical thinking, and publishing academic concepts.</p>
+                                <div class="card-tags">
+                                    <span>Vercel</span> <span>UI/UX</span> <span>Frontend</span>
+                                </div>
+                                <a href="https://murad-journal.vercel.app/" target="_blank" class="visit-btn">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- WORK ITEM 3 -->
+                        <div class="work-card">
+                            <div class="preview-window">
+                                <div class="browser-header">
+                                    <div class="browser-dot"></div>
+                                    <div class="browser-dot"></div>
+                                    <div class="browser-dot"></div>
+                                </div>
+                                <div class="preview-content">
+                                    <div class="preview-placeholder" style="background-image: url('https://iili.io/CK42nJp.pngq=80&w=500&auto=format&fit=crop');"></div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h3>Murad Photos Gallery</h3>
+                                <p>A beautiful minimal design system tailored with fine attention to cinematic frames and high-end imagery.</p>
+                                <div class="card-tags">
+                                    <span>Netlify</span> <span>Grid System</span> <span>Interactive</span>
+                                </div>
+                                <a href="https://muradphotos.netlify.app/" target="_blank" class="visit-btn">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- WORK ITEM 4 -->
+                        <div class="work-card">
+                            <div class="preview-window">
+                                <div class="browser-header">
+                                    <div class="browser-dot"></div>
+                                    <div class="browser-dot"></div>
+                                    <div class="browser-dot"></div>
+                                </div>
+                                <div class="preview-content">
+                                    <div class="preview-placeholder" style="background-image: url('https://iili.io/CK4Kh1s.pngq=80&w=500&auto=format&fit=crop');"></div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h3>Water Murad Project</h3>
+                                <p>Advanced template structures designed for optimal reading speed, fluid responsiveness, and interactivity.</p>
+                                <div class="card-tags">
+                                    <span>Web Design</span> <span>Flexbox</span> <span>Responsive</span>
+                                </div>
+                                <a href="https://watermurad.netlify.app/" target="_blank" class="visit-btn">Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+
+							<!-- এখানে নতুন কিছু এড করতে পারবা Work Item copy করে --> 
+							
+                    </div>
+                </div>
+            </section>
+			
+
+            <!-- Footer Section -->
+            <footer>
+                <div class="container footer-grid">
+                    <div class="footer-info">
+                        <h2>Let's Connect</h2>
+                        <p>Feel free to reach out for research collaboration, front-end development projects, or just to say hello.</p>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/muradmonoarul/" target="_blank" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/murad.mp4/" target="_blank" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="https://www.linkedin.com/in/monoarulmurad/" target="_blank" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="https://www.youtube.com/@MuradMonoarul" target="_blank" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="contact-details">
+                        <a href="mailto:monoarulmurad@gmail.com" class="contact-item">
+                            <i class="fa-solid fa-envelope"></i> monoarulmurad@gmail.com
+                        </a>
+                        <a href="https://www.murad.ami.bd" target="_blank" class="contact-item">
+                            <i class="fa-solid fa-globe"></i> www.murad.ami.bd
+                        </a>
+                        <a href="https://wa.me/8801773350146" target="_blank" class="contact-item">
+                            <i class="fa-solid fa-phone"></i> +8801773350146 (WhatsApp)
+						<a href="https://wa.me/8801773350146" target="_blank" class="contact-item">
+                            <i class="fa-solid fa-phone"></i> +8801751120444 (WhatsApp & Telegram)
+                        </a>
+                    </div>
+                </div>
+                <div class="copyright">
+                    &copy; 2026 Murad's Work Showcase. All rights reserved.
+                </div>
+            </footer>
+        </div>
+
+        <!-- Infinite Vertically Scrolling Marquee Sidebar -->
+        <div class="vertical-marquee-sidebar">
+            <div class="v-marquee-content">
+                <div class="v-marquee-item">Love from MURAD <span>❤️</span></div>
+                <div class="v-marquee-item">Love from MURAD <span>❤️</span></div>
+                <div class="v-marquee-item">Love from MURAD <span>❤️</span></div>
+                <div class="v-marquee-item">Love from MURAD <span>❤️</span></div>
+                <div class="v-marquee-item">Love from MURAD <span>❤️</span></div>
+                <div class="v-marquee-item">Love from MURAD <span>❤️</span></div>
+                <div class="v-marquee-item">Love from MURAD <span>❤️</span></div>
+                <div class="v-marquee-item">Love from MURAD <span>❤️</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts for Card Glow & Infinite Dynamic Duplication -->
+    <script>
+        const cards = document.querySelectorAll('.work-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Duplicate vertical marquee content to create seamless infinite scroll loop
+        const vMarqueeContent = document.querySelector('.v-marquee-content');
+        const vItems = vMarqueeContent.innerHTML;
+        vMarqueeContent.innerHTML = vItems + vItems + vItems;
+    </script>
+</body>
+</html>	
